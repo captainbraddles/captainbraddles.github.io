@@ -1,354 +1,242 @@
 <head>
-    <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/standard.css">
-    <link rel="stylesheet" href="assets/css/navigation.css">
-    <link rel="stylesheet" href="assets/css/leaderboard.css">
-    <link rel="stylesheet" href="assets/css/core-styles.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2618819913428237"
-     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/standard.css" />
+  <link rel="stylesheet" href="assets/css/navigation.css" />
+  <link rel="stylesheet" href="assets/css/leaderboard.css" />
+  <link rel="stylesheet" href="assets/css/core-styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.datatables.net/fixedcolumns/5.0.4/css/fixedColumns.dataTables.css"
+  />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2618819913428237"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+    #selections .dtfc-fixed-start {
+      background-color: #fff; /* match your table's background */
+      white-space: nowrap;
+    }
+    #selections thead .dtfc-fixed-start {
+      z-index: 3;
+    }
+
+    #selections .name-short {
+      display: none;
+    }
+    @media (max-width: 600px) {
+      #selections .name-full {
+        display: none;
+      }
+      #selections .name-short {
+        display: inline;
+      }
+    }
+  </style>
 </head>
 <body>
-
   <!-- ============================================ -->
   <!--                  Navigation bar              -->
   <!-- ============================================ -->
- <script src="/assets/js/nav.js"></script>
-                                
+  <script src="/assets/js/nav.js"></script>
 
-<!-- ============================================ -->
-<!--                    Table                     -->
-<!-- ============================================ -->
+  <!-- ============================================ -->
+  <!--                    Table                     -->
+  <!-- ============================================ -->
 
-<section id="table-1669">
+  <section id="table-1669">
     <div class="cs-container">
-        <div class="cs-content">
-            <span class="cs-topper">Selections</span>
-            <h2 class="cs-title">SportsMaster 2026 Selections</h2>
-            <p class="cs-text">
-                
-            </p>
+      <div class="cs-content">
+        <span class="cs-topper">Selections</span>
+        <h2 class="cs-title" id="selections-title">SportsMaster Selections</h2>
+        <div class="season-picker">
+          <label for="season-select">Season:</label>
+          <select id="season-select"></select>
         </div>
-        <table id="selections" class="cs-table">
-            <thead>
-                <tr class="cs-color">
-                    <th class="cs-th">SportsMaster</th>
-                    <th class="cs-th">Adelaide 500 - Race 34 - Winning Driver</th>
-                    <th class="cs-th">Ashes - Series Result</th>
-                    <th class="cs-th">Ashes - Man of the Series</th>
-                    <th class="cs-th">Ashes - Most Runs</th>
-                    <th class="cs-th">Ashes - Most Wickets</th>
-                    <th class="cs-th">Soccer - Africa Cup of Nations - Winning Country</th>
-                    <th class="cs-th">Big Bash - Winning Team</th>
-                    <th class="cs-th">Australian Baseball League - Winning Team</th>
-                    <th class="cs-th">Australian Open - Womens Singles Winner</th>
-                    <th class="cs-th">Royal Rumble - Mens Winner</th>
-                    <th class="cs-th">Royal Rumble - Womens Winner</th>
-                    <th class="cs-th">Australian Open - Mens Singles Winner</th>
-                    <th class="cs-th">Australian Open - Mens Doubles Winners</th>
-                    <th class="cs-th">Iron Series - Womens Winner</th>
-                    <th class="cs-th">Iron Series - Mens Winner</th>
-                    <th class="cs-th">Super Bowl - Winning Team</th>
-                    <th class="cs-th">Alpine Skiing - Super G - Womens Winner</th>
-                    <th class="cs-th">Snowboarding - Half Pipe - Mens Winner</th>
-                    <th class="cs-th">Ski Jumping - Large Hill Individual - Mens Winner</th>
-                    <th class="cs-th">LIV Golf Adelaide - Individual Winner</th>
-                    <th class="cs-th">LIV Golf Adelaide - Winning Team</th>
-                    <th class="cs-th">Freestyle Skiing - Aerials - Womens Winner</th>
-                    <th class="cs-th">Short Track Speed Skating - Mens 1000m</th>
-                    <th class="cs-th">Total Gold - Number of Australian Gold Medals</th>
-                    <th class="cs-th">T20 Mens World Cup - Winning Team</th>
-                    <th class="cs-th">Australian F1 - Winning Driver</th>
-                    <th class="cs-th">Australian F1 - First Driver to Retire</th>
-                    <th class="cs-th">NBL - Premier</th>
-                    <th class="cs-th">NBL - Andew Gaze Medal - Winner</th>
-                    <th class="cs-th">ESL Pro League Season 23 Finals - Counter Strike - Winning Team</th>
-                    <th class="cs-th">Womens Asian Cup - Winning Team</th>
-                    <th class="cs-th">Sheffield Shield - Winning Team</th>
-                    <th class="cs-th">Bells Beach - Mens Winner</th>
-                    <th class="cs-th">US Masters - Winner</th>
-                    <th class="cs-th">AFL - Anzac Day Essendon v Collingwood - Anzac Medalist</th>
-                    <th class="cs-th">LGT World Mens Curling Championship - Winning Team</th>
-                    <th class="cs-th">World Team Championships - Mens Winning Country</th>
-                    <th class="cs-th">World Team Championships - Womens Winning Country</th>
-                    <th class="cs-th">W-League - Winning Team</th>
-                    <th class="cs-th">FA Cup - Winning Team</th>
-                    <th class="cs-th">NBA - MVP</th>
-                    <th class="cs-th">A-League - Johnny Warren Medal - Winner</th>
-                    <th class="cs-th">A-League - Winning Team</th>
-                    <th class="cs-th">Championship - Play-off Winner</th>
-                    <th class="cs-th">EPL - 10th Place Team</th>
-                    <th class="cs-th">Premier League Darts - Winner</th>
-                    <th class="cs-th">Champions League - Winning Team</th>
-                    <th class="cs-th">Australian Indoor Cricket National Championships - Mens Winning Team</th>
-                    <th class="cs-th">SailGP - New York Grand Prix - Overall Event Winning Team</th>
-                    <th class="cs-th">French Open - Womens Singles Winner</th>
-                    <th class="cs-th">French Open - Mens Singles Winner</th>
-                    <th class="cs-th">English Super Rugby - Premier</th>
-                    <th class="cs-th">NHL - Winning Team</th>
-                    <th class="cs-th">Super Rugby - Winning Team</th>
-                    <th class="cs-th">NBA - Winning Team</th>
-                    <th class="cs-th">Womens T20 World Cup - Winning Country</th>
-                    <th class="cs-th">Wimbledon - Womens Singles Winner</th>
-                    <th class="cs-th">Wimbledon - Mens Singles Winner</th>
-                    <th class="cs-th">British Open - Winner</th>
-                    <th class="cs-th">FIFA World Cup - Winner</th>
-                    <th class="cs-th">FIFA World Cup - Golden Boot</th>
-                    <th class="cs-th">FIFA World Cup - Golden Ball</th>
-                    <th class="cs-th">3x3 Basketball - Mens Winning Country</th>
-                    <th class="cs-th">Swimming - 100m Freestyle - Mens Winner</th>
-                    <th class="cs-th">Athletics - 100m Sprint - Mens Winner</th>
-                    <th class="cs-th">Cycling - Team Sprint - Womens Winning Country</th>
-                    <th class="cs-th">Comm Games - Total Gold - Number of Australian Gold Medals</th>
-                    <th class="cs-th">Lacrosse - World Womens Championship - Winning Country</th>
-                    <th class="cs-th">Super Netball - Winning Team</th>
-                    <th class="cs-th">Surfing - World Surf League - Teahupo'o - Womens Winner</th>
-                    <th class="cs-th">AFL - 9th Place</th>
-                    <th class="cs-th">AFL - Coleman Medal - Winner</th>
-                    <th class="cs-th">AFL - Team with Highest Score at end of regular season</th>
-                    <th class="cs-th">Gaelic Football - All Ireland Senior Championship - Winning Team</th>
-                    <th class="cs-th">Hurling - All Ireland Senior Championship - Winning Team</th>
-                    <th class="cs-th">Tennis - US Open - Womens Singles Winner</th>
-                    <th class="cs-th">Basketball - Womens World Cup - Winning Country</th>
-                    <th class="cs-th">Tennis - US Open - Mens Singles Winner</th>
-                    <th class="cs-th">SANFL - Premier</th>
-                    <th class="cs-th">SANFL - Magarey Medal - Winner</th>
-                    <th class="cs-th">Ballon dOr - Winner</th>
-                    <th class="cs-th">NRL - Dally M - Winner</th>
-                    <th class="cs-th">AFL - Brownlow Medal - Winner</th>
-                    <th class="cs-th">AFL - Rising Star - Winner</th>
-                    <th class="cs-th">VFL - Premier</th>
-                    <th class="cs-th">NRL - Premier</th>
-                    <th class="cs-th">AFL - Premier</th>
-                    <th class="cs-th">Bathurst - Winning Driver (either)</th>
-                    <th class="cs-th">Phillip Island - Winning Rider</th>
-                    <th class="cs-th">Major League Baseball - Winning Team</th>
-                    <th class="cs-th">Lumberjacking - Stihl Timbersports Team World Championship - 2nd Place Team</th>
-                    <th class="cs-th">Melbourne Cup - Winning Horse</th>
-                    <th class="cs-th">Joker1</th>
-                    <th class="cs-th">Joker2</th>
-                    <th class="cs-th">Joker3</th>
-                    <th class="cs-th">Joker4</th>
-                    <th class="cs-th">Joker5</th>
-                </tr>
-            </thead>
-        </table>
+        <p class="cs-text" id="status"></p>
+      </div>
+      <table id="selections" class="cs-table"></table>
     </div>
-</section>
+  </section>
 
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
+  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
+  <script src="https://cdn.datatables.net/fixedcolumns/5.0.4/js/dataTables.fixedColumns.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
 
+  <script>
+    const esc = (s) =>
+      String(s ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
+      );
 
+    const statusEl = document.getElementById("status");
+    let table = null;
 
-<!-- Scripts -->
-	<!--<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/jquery.scrollex.min.js"></script>
-	<script src="assets/js/jquery.scrolly.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>-->
-
-	<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
-	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
-	<script type="text/javascript" src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
-
-	<script>
-		new DataTable('#selections', {
-			ajax: 'https://script.google.com/macros/s/AKfycbyPOmzpsE-9Urxx1hIM94AbIINhSk_qa8l9HbSCLbuPcoxtffq_CQCUCqQuiVF4zHuGSQ/exec?dataset=selections',
-            // fixed first column
-            fixedColumns: { leftColumns: 1 },
-
-            // REQUIRED for FixedColumns to work
-            scrollX: true,
-
-            // let DataTables compute widths
-            autoWidth: true,
-
-            // responsive can break FixedColumns — disable it
-            responsive: false,
-
-            paging: false,
-            scrollCollapse: true,
-            pageLength: 50,
-            order: [],
-			layout: {
-				topStart: 'info',
-                bottom: 'paging',
-                bottomStart: null,
-                bottomEnd: null
-			},
-            scrollX: true,
-			scrollY: false,
-
-            createdRow: function(row, data, dataIndex, cells) {
-                $(row).addClass('cs-tr');
-                $(cells).addClass('cs-td');
-                },
-            
-			columns: [
-				{ data: 'SportsMaster' },
-                { data: 'Adelaide 500 - Race 34 - Winning Driver' },
-                { data: 'Ashes - Series Result' },
-                { data: 'Ashes - Man of the Series' },
-                { data: 'Ashes - Most Runs' },
-                { data: 'Ashes - Most Wickets' },
-                { data: 'Soccer - Africa Cup of Nations - Winning Country' },
-                { data: 'Big Bash - Winning Team' },
-                { data: 'Australian Baseball League - Winning Team' },
-                { data: 'Australian Open - Womens Singles Winner' },
-                { data: 'Royal Rumble - Mens Winner' },
-                { data: 'Royal Rumble - Womens Winner' },
-                { data: 'Australian Open - Mens Singles Winner' },
-                { data: 'Australian Open - Mens Doubles Winners' },
-                { data: 'Iron Series - Womens Winner' },
-                { data: 'Iron Series - Mens Winner' },
-                { data: 'Super Bowl - Winning Team' },
-                { data: 'Alpine Skiing - Super G - Womens Winner' },
-                { data: 'Snowboarding - Half Pipe - Mens Winner' },
-                { data: 'Ski Jumping - Large Hill Individual - Mens Winner' },
-                { data: 'LIV Golf Adelaide - Individual Winner' },
-                { data: 'LIV Golf Adelaide - Winning Team' },
-                { data: 'Freestyle Skiing - Aerials - Womens Winner' },
-                { data: 'Short Track Speed Skating - Mens 1000m' },
-                { data: 'Total Gold - Number of Australian Gold Medals' },
-                { data: 'T20 Mens World Cup - Winning Team' },
-                { data: 'Australian F1 - Winning Driver' },
-                { data: 'Australian F1 - First Driver to Retire' },
-                { data: 'NBL - Premier' },
-                { data: 'NBL - Andew Gaze Medal - Winner' },
-                { data: 'ESL Pro League Season 23 Finals - Counter Strike - Winning Team' },
-                { data: 'Womens Asian Cup - Winning Team' },
-                { data: 'Sheffield Shield - Winning Team' },
-                { data: 'Bells Beach - Mens Winner' },
-                { data: 'US Masters - Winner' },
-                { data: 'AFL - Anzac Day Essendon v Collingwood - Anzac Medalist' },
-                { data: 'LGT World Mens Curling Championship - Winning Team' },
-                { data: 'World Team Championships - Mens Winning Country' },
-                { data: 'World Team Championships - Womens Winning Country' },
-                { data: 'W-League - Winning Team' },
-                { data: 'FA Cup - Winning Team' },
-                { data: 'NBA - MVP' },
-                { data: 'A-League - Johnny Warren Medal - Winner' },
-                { data: 'A-League - Winning Team' },
-                { data: 'Championship - Play-off Winner' },
-                { data: 'EPL - 10th Place Team' },
-                { data: 'Premier League Darts - Winner' },
-                { data: 'Champions League - Winning Team' },
-                { data: 'Australian Indoor Cricket National Championships - Mens Winning Team' },
-                { data: 'SailGP - New York Grand Prix - Overall Event Winning Team' },
-                { data: 'French Open - Womens Singles Winner' },
-                { data: 'French Open - Mens Singles Winner' },
-                { data: 'English Super Rugby - Premier' },
-                { data: 'NHL - Winning Team' },
-                { data: 'Super Rugby - Winning Team' },
-                { data: 'NBA - Winning Team' },
-                { data: 'Womens T20 World Cup - Winning Country' },
-                { data: 'Wimbledon - Womens Singles Winner' },
-                { data: 'Wimbledon - Mens Singles Winner' },
-                { data: 'British Open - Winner' },
-                { data: 'FIFA World Cup - Winner' },
-                { data: 'FIFA World Cup - Golden Boot' },
-                { data: 'FIFA World Cup - Golden Ball' },
-                { data: '3x3 Basketball - Mens Winning Country' },
-                { data: 'Swimming - 100m Freestyle - Mens Winner' },
-                { data: 'Athletics - 100m Sprint - Mens Winner' },
-                { data: 'Cycling - Team Sprint - Womens Winning Country' },
-                { data: 'Comm Games - Total Gold - Number of Australian Gold Medals' },
-                { data: 'Lacrosse - World Womens Championship - Winning Country' },
-                { data: 'Super Netball - Winning Team' },
-                { data: 'Surfing - World Surf League - Teahupoo - Womens Winner' },
-                { data: 'AFL - 9th Place' },
-                { data: 'AFL - Coleman Medal - Winner' },
-                { data: 'AFL - Team with Highest Score at end of regular season' },
-                { data: 'Gaelic Football - All Ireland Senior Championship - Winning Team' },
-                { data: 'Hurling - All Ireland Senior Championship - Winning Team' },
-                { data: 'Tennis - US Open - Womens Singles Winner' },
-                { data: 'Basketball - Womens World Cup - Winning Country' },
-                { data: 'Tennis - US Open - Mens Singles Winner' },
-                { data: 'SANFL - Premier' },
-                { data: 'SANFL - Magarey Medal - Winner' },
-                { data: 'Ballon dOr - Winner' },
-                { data: 'NRL - Dally M - Winner' },
-                { data: 'AFL - Brownlow Medal - Winner' },
-                { data: 'AFL - Rising Star - Winner' },
-                { data: 'VFL - Premier' },
-                { data: 'NRL - Premier' },
-                { data: 'AFL - Premier' },
-                { data: 'Bathurst - Winning Driver (either)' },
-                { data: 'Phillip Island - Winning Rider' },
-                { data: 'Major League Baseball - Winning Team' },
-                { data: 'Lumberjacking - Stihl Timbersports Team World Championship - 2nd Place Team' },
-                { data: 'Melbourne Cup - Winning Horse' },
-                { data: 'Joker1' },
-                { data: 'Joker2' },
-                { data: 'Joker3' },
-                { data: 'Joker4' },
-                { data: 'Joker5' }
-			],
-
-			columnDefs: [
-				{
-					targets: '_all',
-                    //data: 'images/joker-small.png',
-                    data: '',
-                    createdCell: function (cell, cellData, rowData, rowIndex, colIndex) {
-                        
-                        var table = $('#selections').DataTable(); 
-                        var test = table.columns().data();
-                        var joker1 = table.cell(rowIndex, 93).data();
-                        var joker2 = table.cell(rowIndex, 94).data();
-                        var joker3 = table.cell(rowIndex, 95).data();
-                        var joker4 = table.cell(rowIndex, 96).data();
-                        var joker5 = table.cell(rowIndex, 97).data();
-                        console.log(rowIndex);
-                        // Access the column's settings using col
-                        var columnSettings = table.settings()[0].aoColumns[colIndex];
-            
-                        // The header title is typically stored in sTitle
-                        var headerTitle = columnSettings.sTitle; 
-
-                        if (headerTitle === joker1 || headerTitle === joker2 || headerTitle === joker3 || headerTitle === joker4 || headerTitle === joker5) {
-                            $(cell).addClass('joker');
-                            $(cell).html('<div class="joker joker-container"><div class="joker-cell">' + cellData + '</div><div class="joker-cell"><img class="joker-img" src="images/joker-small.png"></div></div>');
-                        }
-                        
-                    }
-				}
-			],
-
-            initComplete: function() {
-        const api = this.api();
-
-        // Step 1: ensure columns widths are adjusted
-        api.columns.adjust();
-
-        // Step 2: let the browser paint then relayout FixedColumns
-        // small timeout helps in many browsers/DOM situations
-        setTimeout(function() {
-            // ensure header/body containers also align
-            api.columns.adjust(); // call again just in case
-            // relayout FixedColumns extension (if available)
-            if (api.fixedColumns) {
-                try {
-                    api.fixedColumns().relayout();
-                } catch (e) {
-                    // some builds use a different access pattern; fall back
-                    // no-op if relayout not present
-                    console.warn('FixedColumns relayout failed', e);
-                }
-            }
-            // final draw to ensure DOM matched
-            api.draw(false);
-        }, 50); // 50ms is usually enough
+    // "Brad Warman" -> "Brad W."; adds more letters if two people would clash
+    function shortNames(names) {
+      const parts = names.map((n) => n.trim().split(/\s+/));
+      const shortFor = (p, len) =>
+        p.length < 2
+          ? p.join(" ")
+          : `${p[0]} ${p[p.length - 1].slice(0, len)}.`;
+      const result = new Map();
+      parts.forEach((p, i) => {
+        let len = 1;
+        while (
+          len < p[p.length - 1].length &&
+          parts.some((q, j) => j !== i && shortFor(q, len) === shortFor(p, len))
+        )
+          len++;
+        result.set(names[i], shortFor(p, len));
+      });
+      return result;
     }
 
-		});
+    async function init() {
+      const { data: seasons, error } = await db
+        .from("seasons")
+        .select("id, name")
+        .order("id", { ascending: false });
+      if (error) throw error;
+      if (!seasons.length) return;
 
-	</script>
-    </scripts>
-    
+      const select = document.getElementById("season-select");
+      select.innerHTML = seasons
+        .map((s) => `<option value="${s.id}">${esc(s.name)}</option>`)
+        .join("");
+      select.addEventListener("change", () => {
+        const s = seasons.find((x) => x.id === Number(select.value));
+        showSeason(s).catch(console.error);
+      });
 
-<script src="/assets/js/standard.js"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2618819913428237"
-     crossorigin="anonymous"></script>
+      await showSeason(seasons[0]);
+    }
+
+    async function showSeason(season) {
+      document.getElementById("selections-title").textContent =
+        `SportsMaster ${season.name} Selections`;
+      statusEl.textContent = "Loading…";
+
+      if (table) {
+        table.destroy();
+        $("#selections").empty();
+        table = null;
+      }
+
+      const [evRes, selRes] = await Promise.all([
+        db
+          .from("events")
+          .select("id, category, name, selection_required")
+          .eq("season_id", season.id)
+          .order("id"),
+        db.rpc("season_selections", { p_season: season.id }),
+      ]);
+      if (evRes.error) throw evRes.error;
+      if (selRes.error) throw selRes.error;
+
+      if (!selRes.data.length) {
+        statusEl.textContent =
+          "Selections will appear here once entries close.";
+        return;
+      }
+      statusEl.textContent = "";
+
+      // One row per participant: e<id> = selection, j<id> = joker flag
+      const rows = selRes.data.map((r) => {
+        const row = { name: r.name };
+        Object.entries(r.picks).forEach(([id, v]) => {
+          row["e" + id] = v.s;
+          row["j" + id] = v.j;
+        });
+        return row;
+      });
+
+      const shorts = shortNames(rows.map((r) => r.name));
+
+      const columns = [
+        {
+          title: "SportsMaster",
+          data: "name",
+          render: (data, type) =>
+            type === "display"
+              ? `<span class="name-full">${esc(data)}</span><span class="name-short">${esc(shorts.get(data))}</span>`
+              : data,
+        },
+      ];
+      evRes.data.forEach((e) => {
+        const key = "e" + e.id;
+        const jkey = "j" + e.id;
+        columns.push({
+          title: esc(`${e.category} - ${e.name} - ${e.selection_required}`),
+          data: key,
+          defaultContent: "",
+          render: (data, type, row) => {
+            if (data == null) return "";
+            if (type !== "display") return data;
+            const text = esc(data);
+            return row[jkey]
+              ? `<div class="joker joker-container"><div class="joker-cell">${text}</div><div class="joker-cell"><img class="joker-img" src="images/joker-small.png" alt="Joker"></div></div>`
+              : text;
+          },
+          createdCell: (td, cellData, row) => {
+            if (row[jkey]) $(td).addClass("joker");
+          },
+        });
+      });
+
+      table = new DataTable("#selections", {
+        data: rows,
+        columns,
+        scrollX: true,
+        fixedColumns: {
+          start: 1,
+        },
+        scrollY: false,
+        autoWidth: true,
+        responsive: false,
+        paging: false,
+        scrollCollapse: true,
+        order: [],
+        layout: { topStart: "info", topEnd: "search" },
+        createdRow: function (row, data, dataIndex, cells) {
+          $(row).addClass("cs-tr");
+          $(cells).addClass("cs-td");
+        },
+        initComplete: function () {
+          const api = this.api();
+          $(api.table().container()).find("thead th").addClass("cs-th");
+          api.columns.adjust();
+        },
+      });
+    }
+
+    init().catch((err) => {
+      console.error("Selections load failed:", err);
+      statusEl.textContent = "Could not load the selections.";
+    });
+  </script>
+
+  <script src="/assets/js/standard.js"></script>
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2618819913428237"
+    crossorigin="anonymous"
+  ></script>
 </body>

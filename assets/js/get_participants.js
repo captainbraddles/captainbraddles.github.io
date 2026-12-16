@@ -1,76 +1,83 @@
-document.addEventListener("DOMContentLoaded", () => {
+const DEFAULT_PHOTO = 'images/Official%20Logo.png'; // shown when someone has no photo
 
-    // Start loading your events
-    getEvents()
-        .then(() => {
-            hideLoader();
-            showContent();
-        })
-        .catch(error => console.error("Error loading events:", error));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        await loadParticipants();
+    } catch (error) {
+        console.error('Error loading participants:', error);
+    } finally {
+        hideLoader();
+        showContent();
+    }
 });
 
 function hideLoader() {
-    const loader = document.getElementById("loader");
-    if (loader) loader.style.display = "none";
+    const loader = document.getElementById('loader');
+    if (loader) loader.style.display = 'none';
 }
 
 function showContent() {
-    const content = document.getElementById("content");
-    if (content) content.style.display = "block";
+    const content = document.getElementById('content');
+    if (content) content.style.display = 'block';
 }
 
-async function getEvents() {
-    const payloadUrl = "https://script.google.com/macros/s/AKfycbzbIgYlehQZxihs3c3N99doKmdfeTK-7_cYuN-TeuKWaiAAno6XgLKVVSv7YCQrAWwr/exec";
+async function loadParticipants() {
+    // Newest season in the database
+    const { data: seasons, error: sErr } = await db
+        .from('seasons').select('id, name')
+        .order('id', { ascending: false }).limit(1);
+    if (sErr) throw sErr;
+    if (!seasons.length) return;
+    const season = seasons[0];
 
-    const response = await fetch(payloadUrl);
-    const data = await response.json();
+    const title = document.getElementById('participants-title');
+    if (title) title.textContent = `Meet your ${season.name} SportsMasters!`;
 
-    let payload;
+    // Everyone entered in that season, with their public profile
+    const { data, error } = await db
+        .from('season_entries')
+        .select('participants(name, participant_profiles(nickname, bio, photo_url))')
+        .eq('season_id', season.id);
+    if (error) throw error;
 
-    // If Google Apps Script returns a JSON string, parse it
-    try {
-        payload = typeof data === "string" ? JSON.parse(data) : data;
-    } catch (e) {
-        console.error("JSON parse error:", e);
-        return;
-    }
+    const people = data.map(row => {
+        const p = row.participants;
+        const prof = Array.isArray(p.participant_profiles)
+            ? p.participant_profiles[0] : p.participant_profiles;
+        return {
+            name: p.name,
+            nickname: prof?.nickname,
+            bio: prof?.bio,
+            photo: prof?.photo_url
+        };
+    }).sort((a, b) => a.name.localeCompare(b.name));
 
-    const container = document.getElementById("participants");
+    const container = document.getElementById('participants');
     if (!container) return;
 
-    container.innerHTML = ""; // clear list first
-
-    payload.forEach(item => {
-
-        const html = `
+    container.innerHTML = people.map(p => {
+        const photo = esc((p.photo || DEFAULT_PHOTO).trim().replace(/ /g, '%20'));
+        const tag = p.nickname ? `
+                    <div class="cs-tag">
+                        <img class="cs-icon" aria-hidden="true"
+                            src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/fire.svg"
+                            decoding="async" alt="" width="15" height="15" />
+                        ${esc(p.nickname)}
+                    </div>` : '';
+        return `
             <li class="cs-item">
                 <div class="cs-flex">
                     <picture class="cs-picture">
-                        <img class="participant-image" src="${item.image} " alt="${item.name}"/>
-                    </picture>
-                    <div class="cs-tag">
-                    <img
-                        class="cs-icon"
-                        aria-hidden="true"
-                        src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/fire.svg"
-                        decoding="async"
-                        alt="fire"
-                        width="15"
-                        height="15"
-                        loading="true"
-                    />
-                    Hot Deal
-                    </div>
+                        <img class="participant-image" src="${photo}" alt="${esc(p.name)}" loading="lazy" />
+                    </picture>${tag}
                 </div>
                 <div class="cs-info">
-                    <h3 class="cs-h3">${item.name}</h3>
-                    <span class="cs-ages">${item.description}</span>
+                    <h3 class="cs-h3">${esc(p.name)}</h3>
+                    <span class="cs-ages">${esc(p.bio || '')}</span>
                 </div>
-            </li>
-
-        `;
-
-        container.innerHTML += html;
-    });
+            </li>`;
+    }).join('');
 }

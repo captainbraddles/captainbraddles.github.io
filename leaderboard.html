@@ -30,7 +30,7 @@
     <div class="cs-container">
       <div class="cs-content">
         <span class="cs-topper">Leaderboard</span>
-        <h2 class="cs-title">SportsMaster 2026 Leaderboard</h2>
+        <h2 class="cs-title" id="leaderboard-title">SportsMaster 2027 Leaderboard</h2>
         <p class="cs-text"></p>
       </div>
       <table id="leaderboard" class="cs-table hover">
@@ -49,33 +49,68 @@
   <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
   <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
 
-  <script>
-    const SUPABASE_URL = "https://vbalhcthklsmpyipmsmn.supabase.co"; // Project Settings → API
-    const SUPABASE_ANON_KEY = "sb_publishable_6z9gEihOno3T_RXJSYfn9Q_0PJlnbM8"; // the anon (public) key only
-    const SEASON_ID = 2026; // the id of the season in your seasons table
-
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <script>
+    // The newest season in the database
+    async function getCurrentSeason() {
+      const { data, error } = await db
+        .from("seasons")
+        .select("id, name")
+        .order("id", { ascending: false })
+        .limit(1);
+      if (error) throw error;
+      return data[0] || null;
+    }
 
     async function loadLeaderboard() {
-      const { data, error } = await db
-        .from("leaderboard")
-        .select("name, points, winners_selected, jokers_won")
-        .eq("season_id", SEASON_ID);
-
-      if (error) {
-        console.error("Leaderboard load failed:", error);
+      let season;
+      try {
+        season = await getCurrentSeason();
+      } catch (err) {
+        console.error("Season lookup failed:", err);
         return;
       }
+      if (!season) return;
 
-      const rows = data.map((r) => ({
-        SportsMaster: r.name,
-        Points: Number(r.points),
-        "Winners Selected": Number(r.winners_selected),
-        "Jokers Won": Number(r.jokers_won),
-      }));
+      const title = document.getElementById("leaderboard-title");
+      if (title) title.textContent = `SportsMaster ${season.name} Leaderboard`;
 
-      // Same tiebreaks as the table order, so medals match what people see
+      // Points so far, plus everyone who has entered this season
+      const [lb, entries] = await Promise.all([
+        db
+          .from("leaderboard")
+          .select("name, points, winners_selected, jokers_won")
+          .eq("season_id", season.id),
+        db
+          .from("season_entries")
+          .select("participants(name)")
+          .eq("season_id", season.id),
+      ]);
+
+      if (lb.error) {
+        console.error("Leaderboard load failed:", lb.error);
+        return;
+      }
+      if (entries.error) console.error("Entries load failed:", entries.error);
+
+      const scores = new Map(lb.data.map((r) => [r.name, r]));
+      const names = new Set([
+        ...lb.data.map((r) => r.name),
+        ...(entries.data || []).map((e) => e.participants?.name).filter(Boolean),
+      ]);
+
+      const rows = [...names].map((name) => {
+        const r = scores.get(name);
+        return {
+          SportsMaster: name,
+          Points: Number(r?.points || 0),
+          "Winners Selected": Number(r?.winners_selected || 0),
+          "Jokers Won": Number(r?.jokers_won || 0),
+        };
+      });
+
+      // Points, then winners selected, then jokers won, then name
       rows.sort(
         (a, b) =>
           b.Points - a.Points ||
@@ -84,9 +119,12 @@
           a.SportsMaster.localeCompare(b.SportsMaster),
       );
 
+      // No medals until someone has actually scored
+      const started = rows.some((r) => r.Points > 0);
       rows.forEach((row, i) => {
-        row.award =
-          i === 0
+        row.award = !started
+          ? null
+          : i === 0
             ? "gold"
             : i === 1
               ? "silver"
@@ -145,109 +183,6 @@
 
     loadLeaderboard();
   </script>
-
-  <!-- OLD SCRIPTS BLOCK GETTING DATA FROM GOOGLE SHEETS-->
-  <!--<scripts>
-    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
-	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
-	<script type="text/javascript" src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
-
-	<script>
-		new DataTable('#leaderboard', {
-    ajax: {
-        url: 'https://script.google.com/macros/s/AKfycbyPOmzpsE-9Urxx1hIM94AbIINhSk_qa8l9HbSCLbuPcoxtffq_CQCUCqQuiVF4zHuGSQ/exec?dataset=leaderboard',
-        dataSrc: function (json) {
-
-            // Extract rows array:
-            let rows = json.data;
-
-            // 1️⃣ Sort by Points DESC (initial ranking)
-            rows.sort((a, b) => b.Points - a.Points);
-
-            // 2️⃣ Assign permanent award to each person
-            rows.forEach((row, index) => {
-                if (index === 0) row.award = 'gold';
-                else if (index === 1) row.award = 'silver';
-                else if (index === 2) row.award = 'bronze';
-                else if (index === rows.length - 1) row.award = 'last';
-                else row.award = null;
-            });
-
-            // Return the modified dataset to DataTables
-            return rows;
-        }
-    },
-
-    paging: true,
-    pageLength: 50,
-    order: [
-        [1, 'desc'], // Points
-        [2, 'desc'],   // Selections
-        [3, 'desc'],   // Joker
-        [0, 'asc']   // Name
-    ],
-
-    layout: {
-        topStart: 'search',
-        bottomStart: 'pageLength',
-        bottomEnd: 'paging',
-        bottom2Start: 'info'
-    },
-
-    scrollX: true,
-    scrollY: false,
-
-    columns: [
-        { data: 'SportsMaster' },
-        { data: 'Points' },
-        { data: 'Winners Selected' },
-        { data: 'Jokers Won' },
-    ],
-
-    rowCallback: function (row, data) {
-        let icon = '';
-
-        switch (data.award) {
-            case 'gold':
-                icon = '<i class="fa-solid fa-medal" style="color:#FFD700;"></i>';
-                break;
-            case 'silver':
-                icon = '<i class="fa-solid fa-medal" style="color:#C0C0C0;"></i>';
-                break;
-            case 'bronze':
-                icon = '<i class="fa-solid fa-medal" style="color:#CD7F32;"></i>';
-                break;
-            case 'last':
-                icon = '<i class="fa-solid fa-poo" style="color:#8B4513;"></i>';
-                break;
-        }
-
-        // Insert icon into first column (SportsMaster)
-        const cell = $('td:eq(0)', row);
-
-        if (icon) {
-            cell.html(`${icon} ${data.SportsMaster}`);
-        } else {
-            cell.text(data.SportsMaster); // no award
-        }
-    },
-
-    drawCallback: function () {
-        var api = this.api();
-        var rows = api.rows({ page: 'current' }).nodes(); // only current page
-
-        // Remove previous styling
-        $(rows).removeClass('top-row-1 top-row-2 top-row-3');
-
-        // Apply classes to first 3 rows
-        if (rows.length > 0) $(rows[0]).addClass('top-row-1');
-        if (rows.length > 1) $(rows[1]).addClass('top-row-2');
-        if (rows.length > 2) $(rows[2]).addClass('top-row-3');
-    }
-});
-
-
-	</script>-->
 
   <script src="/assets/js/standard.js"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2618819913428237"
