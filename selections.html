@@ -38,6 +38,12 @@
         display: inline;
       }
     }
+
+    /* Slightly smaller joker image; change the height to resize */
+    #selections .joker-img {
+      height: 5rem;
+      width: auto;
+    }
   </style>
 </head>
 <body>
@@ -67,7 +73,6 @@
 
   <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
   <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
-  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
   <script src="https://cdn.datatables.net/fixedcolumns/5.0.4/js/dataTables.fixedColumns.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="assets/js/supabase-client.js"></script>
@@ -88,6 +93,20 @@
 
     const statusEl = document.getElementById("status");
     let table = null;
+
+    // Re-measure the table once fonts, images and layout have settled
+    function realign() {
+      if (!table) return;
+      table.columns.adjust();
+      try {
+        table.fixedColumns().relayout();
+      } catch (e) {}
+    }
+    window.addEventListener("load", realign);
+    window.addEventListener("resize", realign);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(realign);
+    }
 
     // "Brad Warman" -> "Brad W."; adds more letters if two people would clash
     function shortNames(names) {
@@ -192,7 +211,7 @@
             if (type !== "display") return data;
             const text = esc(data);
             return row[jkey]
-              ? `<div class="joker joker-container"><div class="joker-cell">${text}</div><div class="joker-cell"><img class="joker-img" src="images/joker-small.png" alt="Joker"></div></div>`
+              ? `<div class="joker joker-container"><div class="joker-cell">${text}</div><div class="joker-cell"><img class="joker-img" src="images/joker-small.png" alt="Joker" width="102" height="112"></div></div>`
               : text;
           },
           createdCell: (td, cellData, row) => {
@@ -223,6 +242,8 @@
           const api = this.api();
           $(api.table().container()).find("thead th").addClass("cs-th");
           api.columns.adjust();
+          setTimeout(realign, 0);
+          setTimeout(realign, 200);
         },
       });
     }
@@ -239,5 +260,4 @@
     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2618819913428237"
     crossorigin="anonymous"
   ></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "91df9977005142878c2980a4d09a8225"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

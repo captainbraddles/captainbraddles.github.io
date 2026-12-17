@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportsMaster Winners</title>
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/standard.css" />
+  <link rel="stylesheet" href="assets/css/navigation.css" />
+  <link rel="stylesheet" href="assets/css/core-styles.css" />
+  <style>
+    .win-controls { display: grid; gap: .75rem; margin: 1rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    .win-controls label { display: block; font-weight: 600; }
+    .win-controls select, .win-controls input { width: 100%; font-size: 16px; margin-top: .25rem; padding: .5rem; }
+
+    .win-grid { display: grid; gap: 1rem; margin-top: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    .win-card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; background: #fff; }
+    .win-cat { display: inline-block; font-size: .8rem; text-transform: uppercase;
+      letter-spacing: .04em; opacity: .7; }
+    .win-card h3 { margin: .15rem 0 0; font-size: 1.15rem; }
+    .win-req { margin: .1rem 0 .6rem; opacity: .8; }
+    .win-answer { margin: 0 0 .6rem; padding: .5rem .6rem; border-radius: 6px;
+      background: #f2f7ee; border-left: 4px solid #4c9a2a; }
+    .win-count { font-size: .85rem; opacity: .7; margin: 0 0 .4rem; }
+    .win-list { list-style: none; margin: 0; padding: 0; }
+    .win-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
+      padding: .3rem 0; border-top: 1px solid #eee; }
+    .win-name { font-weight: 600; margin-right: auto; }
+    .win-joker { display: inline-flex; align-items: center; gap: .25rem; font-size: .8rem;
+      background: #fff4d6; border: 1px solid #e8c766; border-radius: 999px; padding: 0 .5rem; }
+    .win-calc { font-size: .8rem; opacity: .7; }
+    .win-pts { font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: right; }
+    .win-none { font-style: italic; opacity: .7; margin: 0; }
+  </style>
+</head>
+<body>
+  <script src="/assets/js/nav.js"></script>
+
+  <section id="winners-section">
+    <div class="cs-container">
+      <div class="cs-content">
+        <span class="cs-topper">Winners</span>
+        <h2 class="cs-title" id="winners-title">SportsMaster Winners</h2>
+        <p class="cs-text">Every decided event, the correct selection, and who nailed it. Points shown are what each person earned, with jokers doubled.</p>
+      </div>
+
+      <div class="win-controls">
+        <label>Season
+          <select id="season-select"></select></label>
+        <label>Category
+          <select id="category-select"><option value="">All categories</option></select></label>
+        <label>Search
+          <input type="search" id="search" placeholder="Event, selection or name" /></label>
+      </div>
+
+      <p id="status" class="cs-text"></p>
+      <div id="winners" class="win-grid"></div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script>
+    const esc = (s) =>
+      String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const seasonSel = document.getElementById("season-select");
+    const catSel = document.getElementById("category-select");
+    const searchBox = document.getElementById("search");
+    const statusEl = document.getElementById("status");
+    const grid = document.getElementById("winners");
+    let events = [];
+    let seasonName = "";
+
+    async function init() {
+      const { data: seasons, error } = await db
+        .from("seasons").select("id, name").order("id", { ascending: false });
+      if (error) throw error;
+      if (!seasons.length) return;
+
+      seasonSel.innerHTML = seasons
+        .map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+
+      // Default to the newest season that has at least one result
+      const { data: latest } = await db
+        .from("events").select("season_id")
+        .not("winning_selection", "is", null)
+        .order("season_id", { ascending: false }).limit(1);
+      if (latest && latest.length) seasonSel.value = String(latest[0].season_id);
+
+      seasonSel.addEventListener("change", () => loadSeason().catch(console.error));
+      catSel.addEventListener("change", render);
+      searchBox.addEventListener("input", render);
+      await loadSeason();
+    }
+
+    async function loadSeason() {
+      seasonName = seasonSel.options[seasonSel.selectedIndex].text;
+      document.getElementById("winners-title").textContent =
+        `SportsMaster ${seasonName} Winners`;
+      statusEl.textContent = "Loading…";
+      grid.innerHTML = "";
+
+      const { data, error } = await db.rpc("season_winners", {
+        p_season: Number(seasonSel.value),
+      });
+      if (error) throw error;
+      events = data;
+
+      const cats = [...new Set(events.map((e) => e.category))].sort();
+      catSel.innerHTML =
+        `<option value="">All categories</option>` +
+        cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      render();
+    }
+
+    const fmt = (n) => Number(n).toFixed(1);
+
+    function render() {
+      const cat = catSel.value;
+      const q = searchBox.value.trim().toLowerCase();
+
+      const shown = events.filter((e) => {
+        if (cat && e.category !== cat) return false;
+        if (!q) return true;
+        const text = [e.category, e.name, e.selection_required, e.winning_selection,
+          ...e.winners.map((w) => w.name)].join(" ").toLowerCase();
+        return text.includes(q);
+      });
+
+      if (!events.length) {
+        statusEl.textContent = "No results have been entered for this season yet.";
+      } else {
+        statusEl.textContent = `${shown.length} of ${events.length} events`;
+      }
+
+      grid.innerHTML = shown.map((e) => {
+        const rows = e.winners.map((w) => {
+          const joker = w.joker
+            ? `<span class="win-joker"><img src="images/joker-small.png" alt="" width="16" height="16"> Joker</span>
+               <span class="win-calc">2 × ${fmt(Number(w.points) / 2)}</span>`
+            : "";
+          return `<li><span class="win-name">${esc(w.name)}</span>${joker}
+                  <span class="win-pts">${fmt(w.points)} pts</span></li>`;
+        }).join("");
+
+        const count = e.winners.length;
+        return `
+          <article class="win-card">
+            <span class="win-cat">${esc(e.category)}</span>
+            <h3>${esc(e.name)}</h3>
+            <p class="win-req">${esc(e.selection_required || "")}</p>
+            <p class="win-answer">Correct selection: <strong>${esc(e.winning_selection)}</strong></p>
+            ${count
+              ? `<p class="win-count">${count} correct</p><ul class="win-list">${rows}</ul>`
+              : `<p class="win-none">Nobody picked this one.</p>`}
+          </article>`;
+      }).join("");
+    }
+
+    init().catch((err) => {
+      console.error("Winners load failed:", err);
+      statusEl.textContent = "Could not load the winners.";
+    });
+  </script>
+
+  <script src="/assets/js/standard.js"></script>
+</body>
+</html>
